@@ -1,3 +1,4 @@
+import { isSameBitbucketCloudProjectRemote } from '../../../shared/project/host-setup/bitbucket-cloud-project-key'
 import {
   getRepoExecutionHostId,
   getRepoSshConnectionId,
@@ -119,7 +120,7 @@ function getAutomaticGitHubIconRefresh(
 function writeIdentity(
   store: RepoIdentityStore,
   snapshot: Repo,
-  gitRemoteIdentity: Repo['gitRemoteIdentity']
+  probed: Repo['gitRemoteIdentity']
 ): boolean {
   if (!getRepoProbeHostId(snapshot)) {
     return false
@@ -128,7 +129,20 @@ function writeIdentity(
   if (!isSameProbedRepo(snapshot, current)) {
     return false
   }
-  const writeRemote = shouldWriteProbedIdentity(current, gitRemoteIdentity)
+  const existing = current.gitRemoteIdentity
+  let gitRemoteIdentity = probed
+  let writeRemote = shouldWriteProbedIdentity(current, probed)
+  if (
+    current.projectHostSetupMethod === 'imported-existing-folder' &&
+    existing &&
+    probed &&
+    isSameBitbucketCloudProjectRemote(existing.canonicalKey, probed.canonicalKey)
+  ) {
+    // Keep the explicit project choice through refreshes, but retain current transport metadata.
+    gitRemoteIdentity = { ...probed, canonicalKey: existing.canonicalKey }
+    writeRemote =
+      existing.remoteUrl !== probed.remoteUrl || existing.remoteName !== probed.remoteName
+  }
   const icon = gitRemoteIdentity
     ? getAutomaticGitHubIconRefresh(current, gitRemoteIdentity)
     : undefined

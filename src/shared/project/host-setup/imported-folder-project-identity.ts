@@ -7,6 +7,7 @@ import {
 } from './project-host-setup-projection'
 import type { ProjectProviderIdentity } from '../project-types'
 import type { Repo } from '../../repository/repo-types'
+import { isSameBitbucketCloudProjectRemote } from './bitbucket-cloud-project-key'
 
 function sameOwnerAndRepo(left: ProjectProviderIdentity, right: ProjectProviderIdentity): boolean {
   return (
@@ -35,7 +36,8 @@ export function assertImportedFolderRemoteMatchesProject(
 export function resolveImportedFolderProjectLink(
   folder: Pick<Repo, 'id' | 'upstream' | 'repoIcon' | 'gitRemoteIdentity'>,
   projectId: string,
-  providerIdentity: ProjectProviderIdentity | undefined
+  providerIdentity: ProjectProviderIdentity | undefined,
+  allowBitbucketCloudAlias: boolean
 ): Pick<Repo, 'upstream'> | Pick<Repo, 'gitRemoteIdentity'> {
   if (providerIdentity && getProjectIdForProviderIdentity(providerIdentity) === projectId) {
     assertImportedFolderRemoteMatchesProject(folder, providerIdentity)
@@ -48,12 +50,15 @@ export function resolveImportedFolderProjectLink(
     }
   }
   const remote = folder.gitRemoteIdentity
-  if (
-    remote &&
-    // Why exact: SSH and HTTPS forms already share a canonical key, and projection keys on it.
-    `${GIT_REMOTE_PROJECT_ID_PREFIX}${remote.canonicalKey}` === projectId
-  ) {
+  if (remote && `${GIT_REMOTE_PROJECT_ID_PREFIX}${remote.canonicalKey}` === projectId) {
     return { gitRemoteIdentity: remote }
+  }
+  if (allowBitbucketCloudAlias && remote && projectId.startsWith(GIT_REMOTE_PROJECT_ID_PREFIX)) {
+    const selectedKey = projectId.slice(GIT_REMOTE_PROJECT_ID_PREFIX.length)
+    if (isSameBitbucketCloudProjectRemote(remote.canonicalKey, selectedKey)) {
+      // Projection uses the selected catalog key; Git still uses the checkout's actual URL.
+      return { gitRemoteIdentity: { ...remote, canonicalKey: selectedKey } }
+    }
   }
   const folderProjectId = getProjectIdentityKey(folder)
   // Host-local or identical ids give the caller no better project to choose.

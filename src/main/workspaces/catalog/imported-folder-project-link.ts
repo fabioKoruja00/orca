@@ -24,7 +24,8 @@ export async function linkImportedFolderToProject(
   initialRepo: Repo,
   folderRemote: Pick<Repo, 'gitRemoteIdentity'>,
   args: ProjectHostSetupExistingFolderArgs,
-  metadata: RepositoryMetadataOwner
+  metadata: RepositoryMetadataOwner,
+  repoWasCreated: boolean
 ): Promise<Repo> {
   const store = getStore()
   if (!store) {
@@ -91,12 +92,17 @@ export async function linkImportedFolderToProject(
     assertImportedFolderRemoteMatchesProject(folderRemote, selectedProvider)
   }
   if (projectedId !== args.projectId) {
+    // A recipe can import onto a runtime that has not seen the selected project yet.
+    // Only a new checkout may adopt the selected project's equivalent key.
+    const allowBitbucketCloudAlias =
+      repoWasCreated && updates.projectHostSetupMethod === 'imported-existing-folder'
     Object.assign(
       updates,
       resolveImportedFolderProjectLink(
         { ...candidate, ...folderRemote },
         args.projectId,
-        selectedProvider
+        selectedProvider,
+        allowBitbucketCloudAlias
       )
     )
   } else if (needsEvidence && repo.upstream === undefined) {

@@ -274,7 +274,7 @@ export class RuntimeProjectHostSetupController {
     folderRemote: Pick<Repo, 'gitRemoteIdentity'>
   ): Promise<ProjectHostSetupResult> {
     try {
-      const result = await this.linkRepo(args, initialRepo, folderRemote)
+      const result = await this.linkRepo(args, initialRepo, folderRemote, repoWasCreated)
       this.deps.notifyReposChanged()
       return result
     } catch (error) {
@@ -293,7 +293,8 @@ export class RuntimeProjectHostSetupController {
   private async linkRepo(
     args: ProjectHostSetupExistingFolderArgs,
     initialRepo: Repo,
-    folderRemote: Pick<Repo, 'gitRemoteIdentity'>
+    folderRemote: Pick<Repo, 'gitRemoteIdentity'>,
+    repoWasCreated: boolean
   ): Promise<ProjectHostSetupResult> {
     const { linkImportedFolderToProject } =
       await import('../../workspaces/catalog/imported-folder-project-link')
@@ -302,7 +303,8 @@ export class RuntimeProjectHostSetupController {
       initialRepo,
       folderRemote,
       args,
-      this.deps
+      this.deps,
+      repoWasCreated
     )
     const setup = getProjectHostSetupForRepo(this.listSetups(), repo)
     const project = this.listProjects().find((entry) => entry.id === setup.projectId)
