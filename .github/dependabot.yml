@@ -1,12 +1,938 @@
 version: 2
 updates:
-  # Automate only bundled ripgrep’s single pin; its hash invalidates SSH cache. Other dependency updates stay manual.
+
+  - package-ecosystem: cargo
+    directory: /native/orca-sidecar
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      cargo-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: cargo
+    directory: /native/orca-terminal-host
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      cargo-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: cargo
+    directory: /native/windows-agent-hook
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      cargo-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: cargo
+    directory: /native/windows-cli-launcher
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      cargo-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: docker
+    directory: /cloud/apps/push
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      docker-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: docker
+    directory: /cloud/apps/relay
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      docker-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: docker
+    directory: /cloud/apps/relay-ingress
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      docker-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: docker
+    directory: /config/docker/cli-launch-contract
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      docker-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: docker
+    directory: /config/docker/daemon-scope-lifetime
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      docker-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: docker
+    directory: /config/docker/daemon-shutdown-descendants
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      docker-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: docker
+    directory: /config/docker/headless-pairing
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      docker-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: docker
+    directory: /config/docker/headless-serve-shutdown
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      docker-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: docker
+    directory: /config/docker/linux-lid-sleep-assertion
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      docker-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: docker
+    directory: /native/wayland-clipboard
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      docker-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: docker
+    directory: /tests/e2e/fixtures/docker-ssh-host
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      docker-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      github-actions-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: gradle
+    directory: /mobile/modules/orca-gzip-utf8-codec/android
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      gradle-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: gradle
+    directory: /mobile/modules/orca-mobile-web-shell/android
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      gradle-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: gradle
+    directory: /mobile/modules/orca-play-store-presence/android
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      gradle-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: gradle
+    directory: /mobile/packages/expo-two-way-audio/android
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      gradle-minor-patch:
+        update-types: [minor, patch]
+
   - package-ecosystem: npm
     directory: /
-    schedule:
-      interval: monthly
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
     cooldown:
-      default-days: 3
-    allow:
-      - dependency-name: '@vscode/ripgrep-universal'
-    open-pull-requests-limit: 1
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /cloud
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /cloud/apps/connector-wake
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /cloud/apps/push
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /cloud/apps/relay
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /cloud/apps/relay-edge
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /cloud/apps/relay-fence-broker
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /cloud/apps/relay-ingress
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /cloud/packages/cloud-database
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /cloud/packages/connector-contract
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /cloud/packages/postgres-schema
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /cloud/packages/push-contract
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /cloud/packages/relay-contract
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /config
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /config/audit-tools
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /config/benchmarks/computer-use/electron
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /docs/site
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /mobile
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /mobile/modules/orca-gzip-utf8-codec
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /mobile/modules/orca-mobile-web-shell
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /mobile/modules/orca-notification-dismissal
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /mobile/modules/orca-play-store-presence
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /mobile/modules/orca-reserved-regions
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /mobile/modules/orca-window-controls-inset
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /mobile/packages/expo-two-way-audio
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /native/windows-notifications
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /native/windows-registry
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /native/windows-security
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /src/packages/process-host
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: pip
+    directory: /cloud/apps/relay-fence-broker
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      pip-minor-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: bundler
+    directory: /mobile
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      bundler-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: swift
+    directory: /native/computer-use-macos
+    exclude-paths:
+      - ".claude/skills/**"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      swift-minor-patch:
+        update-types: [minor, patch]
+
